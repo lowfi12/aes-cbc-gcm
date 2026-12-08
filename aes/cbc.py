@@ -25,7 +25,7 @@ def cbc_encrypt_raw(key, iv, data):
     blocks = []
     previous = iv
     for i in range(0, len(data), 16):
-        mixed = xor(data[i:i + 16], previous)
+        mixed = xor(data[i : i + 16], previous)
         previous = encrypt_block(key, mixed)
         blocks.append(previous)
     return b"".join(blocks)
@@ -35,7 +35,7 @@ def cbc_decrypt_raw(key, iv, data):
     blocks = []
     previous = iv
     for i in range(0, len(data), 16):
-        block = data[i:i + 16]
+        block = data[i : i + 16]
         plain = xor(decrypt_block(key, block), previous)
         blocks.append(plain)
         previous = block

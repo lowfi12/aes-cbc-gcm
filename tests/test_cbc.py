@@ -25,8 +25,19 @@ def library_decrypt(key, iv, ciphertext):
 def test_nist_sp800_38a_f21():
     key = bytes.fromhex("2b7e151628aed2a6abf7158809cf4f3c")
     iv = bytes.fromhex("000102030405060708090a0b0c0d0e0f")
-    plaintext = bytes.fromhex("6bc1bee22e409f96e93d7e117393172a")
-    assert cbc_encrypt_raw(key, iv, plaintext).hex() == "7649abac8119b246cee98e9b12e9197d"
+    plaintext = bytes.fromhex(
+        "6bc1bee22e409f96e93d7e117393172a"
+        "ae2d8a571e03ac9c9eb76fac45af8e51"
+        "30c81c46a35ce411e5fbc1191a0a52ef"
+        "f69f2445df4f9b17ad2b417be66c3710"
+    )
+    expected = (
+        "7649abac8119b246cee98e9b12e9197d"
+        "5086cb9b507219ee95db113a917678b2"
+        "73bed6b8e3c1743b7116e69e22229516"
+        "3ff1caa1681fac09120eca307586e1a7"
+    )
+    assert cbc_encrypt_raw(key, iv, plaintext).hex() == expected
 
 
 def test_padding():
@@ -39,7 +50,12 @@ def test_padding():
 
 
 def test_bad_padding_raises():
-    for bad in [b"A" * 15 + b"\x00", b"A" * 15 + b"\x11", b"A" * 14 + b"\x01\x02", b"A" * 10]:
+    for bad in [
+        b"A" * 15 + b"\x00",
+        b"A" * 15 + b"\x11",
+        b"A" * 14 + b"\x01\x02",
+        b"A" * 10,
+    ]:
         with pytest.raises(ValueError):
             unpad(bad)
 
@@ -53,9 +69,9 @@ def test_our_encrypt_library_decrypt():
 
 
 def test_library_encrypt_our_decrypt():
-    for _ in range(50):
+    for length in range(50):
         key = os.urandom(16)
         iv = os.urandom(16)
-        plaintext = os.urandom(random.randint(0, 200))
+        plaintext = os.urandom(length)
         ciphertext = library_encrypt(key, iv, plaintext)
         assert cbc_decrypt(key, iv + ciphertext) == plaintext

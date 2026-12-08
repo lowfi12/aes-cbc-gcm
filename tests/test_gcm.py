@@ -1,5 +1,4 @@
 import os
-import random
 
 import pytest
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -22,16 +21,20 @@ def test_nist_case_2_one_zero_block():
 
 
 def test_inc32_only_touches_last_four_bytes():
-    assert inc32(b"\xaa" * 12 + b"\x00\x00\x00\x01") == b"\xaa" * 12 + b"\x00\x00\x00\x02"
-    assert inc32(b"\xaa" * 12 + b"\xff\xff\xff\xff") == b"\xaa" * 12 + b"\x00\x00\x00\x00"
+    assert (
+        inc32(b"\xaa" * 12 + b"\x00\x00\x00\x01") == b"\xaa" * 12 + b"\x00\x00\x00\x02"
+    )
+    assert (
+        inc32(b"\xaa" * 12 + b"\xff\xff\xff\xff") == b"\xaa" * 12 + b"\x00\x00\x00\x00"
+    )
 
 
 def test_matches_library():
-    for _ in range(50):
+    for length in range(50):
         key = os.urandom(16)
         iv = os.urandom(12)
-        plaintext = os.urandom(random.randint(0, 200))
-        aad = os.urandom(random.randint(0, 50))
+        plaintext = os.urandom(length)
+        aad = os.urandom(length % 21)
         expected = AESGCM(key).encrypt(iv, plaintext, aad)
         assert gcm_encrypt(key, iv, plaintext, aad) == expected
         assert gcm_decrypt(key, iv, expected, aad) == plaintext

@@ -1,5 +1,6 @@
 import os
 
+import pytest
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
 from aes.core import (
@@ -98,3 +99,23 @@ def test_decrypt_undoes_encrypt():
         key = os.urandom(16)
         block = os.urandom(16)
         assert decrypt_block(key, encrypt_block(key, block)) == block
+
+
+def test_rejects_wrong_key_size():
+    for size in [0, 15, 17, 24, 32]:
+        with pytest.raises(ValueError):
+            encrypt_block(bytes(size), bytes(16))
+
+
+def test_rejects_wrong_block_size():
+    for size in [0, 15, 17]:
+        with pytest.raises(ValueError):
+            encrypt_block(bytes(16), bytes(size))
+        with pytest.raises(ValueError):
+            decrypt_block(bytes(16), bytes(size))
+
+
+def test_bytearray_key_works():
+    key = os.urandom(16)
+    block = os.urandom(16)
+    assert encrypt_block(bytearray(key), block) == encrypt_block(key, block)

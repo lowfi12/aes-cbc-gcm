@@ -1,9 +1,10 @@
 import hmac
 
-from aes.cbc import xor
 from aes.core import encrypt_block
+from aes.util import xor
 
 R = 0xE1 << 120
+MAX_LENGTH = (2**32 - 2) * 16
 
 
 def gf128_mul(x, y):
@@ -31,7 +32,7 @@ def ghash(h, aad, ciphertext):
 
     y = bytes(16)
     for i in range(0, len(data), 16):
-        y = gf128_mul(xor(y, data[i:i + 16]), h)
+        y = gf128_mul(xor(y, data[i : i + 16]), h)
     return y
 
 
@@ -44,8 +45,9 @@ def inc32(block):
 def ctr(key, counter, data):
     blocks = []
     for i in range(0, len(data), 16):
+        chunk = data[i : i + 16]
         keystream = encrypt_block(key, counter)
-        blocks.append(xor(data[i:i + 16], keystream))
+        blocks.append(xor(chunk, keystream[: len(chunk)]))
         counter = inc32(counter)
     return b"".join(blocks)
 
@@ -63,6 +65,8 @@ def compute_tag(key, h, j0, aad, ciphertext):
 
 
 def gcm_encrypt(key, iv, plaintext, aad=b""):
+    if len(plaintext) > MAX_LENGTH:
+        raise ValueError("message too long for GCM")
     h, j0 = setup(key, iv)
     ciphertext = ctr(key, inc32(j0), plaintext)
     tag = compute_tag(key, h, j0, aad, ciphertext)

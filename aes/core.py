@@ -23,8 +23,15 @@ SBOX = [affine(inverse(x)) for x in range(256)]
 INV_SBOX = [SBOX.index(y) for y in range(256)]
 
 
-@lru_cache(maxsize=32)
 def expand_key(key):
+    key = bytes(key)
+    if len(key) != 16:
+        raise ValueError("key must be 16 bytes (AES-128 only)")
+    return _expand_key(key)
+
+
+@lru_cache(maxsize=32)
+def _expand_key(key):
     words = [list(key[i : i + 4]) for i in range(0, 16, 4)]
     rcon = 1
     for i in range(4, 44):
@@ -66,7 +73,13 @@ def add_round_key(s, round_key):
     return [a ^ b for a, b in zip(s, round_key)]
 
 
+def check_block(block):
+    if len(block) != 16:
+        raise ValueError("block must be 16 bytes")
+
+
 def encrypt_block(key, block):
+    check_block(block)
     round_keys = expand_key(key)
     s = add_round_key(list(block), round_keys[0])
     for r in range(1, 10):
@@ -103,6 +116,7 @@ def inv_mix_columns(s):
 
 
 def decrypt_block(key, block):
+    check_block(block)
     round_keys = expand_key(key)
     s = add_round_key(list(block), round_keys[10])
     for r in range(9, 0, -1):
