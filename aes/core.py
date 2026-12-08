@@ -78,3 +78,39 @@ def encrypt_block(key, block):
     s = shift_rows(s)
     s = add_round_key(s, round_keys[10])
     return bytes(s)
+
+
+def inv_sub_bytes(s):
+    return [INV_SBOX[b] for b in s]
+
+
+def inv_shift_rows(s):
+    return [s[r + 4 * ((c - r) % 4)] for c in range(4) for r in range(4)]
+
+
+def inv_mix_column(col):
+    a, b, c, d = col
+    return [
+        gmul(a, 14) ^ gmul(b, 11) ^ gmul(c, 13) ^ gmul(d, 9),
+        gmul(a, 9) ^ gmul(b, 14) ^ gmul(c, 11) ^ gmul(d, 13),
+        gmul(a, 13) ^ gmul(b, 9) ^ gmul(c, 14) ^ gmul(d, 11),
+        gmul(a, 11) ^ gmul(b, 13) ^ gmul(c, 9) ^ gmul(d, 14),
+    ]
+
+
+def inv_mix_columns(s):
+    return [x for c in range(4) for x in inv_mix_column(s[4 * c : 4 * c + 4])]
+
+
+def decrypt_block(key, block):
+    round_keys = expand_key(key)
+    s = add_round_key(list(block), round_keys[10])
+    for r in range(9, 0, -1):
+        s = inv_shift_rows(s)
+        s = inv_sub_bytes(s)
+        s = add_round_key(s, round_keys[r])
+        s = inv_mix_columns(s)
+    s = inv_shift_rows(s)
+    s = inv_sub_bytes(s)
+    s = add_round_key(s, round_keys[0])
+    return bytes(s)

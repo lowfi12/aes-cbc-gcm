@@ -2,7 +2,17 @@ import os
 
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
-from aes.core import INV_SBOX, SBOX, encrypt_block, expand_key, mix_column, shift_rows
+from aes.core import (
+    INV_SBOX,
+    SBOX,
+    decrypt_block,
+    encrypt_block,
+    expand_key,
+    inv_mix_column,
+    inv_shift_rows,
+    mix_column,
+    shift_rows,
+)
 
 
 def test_sbox_known_values():
@@ -67,3 +77,24 @@ def test_encrypt_matches_library():
         block = os.urandom(16)
         expected = Cipher(algorithms.AES(key), modes.ECB()).encryptor().update(block)
         assert encrypt_block(key, block) == expected
+
+
+def test_inverse_steps_undo_the_forward_steps():
+    state = list(range(16))
+    assert inv_shift_rows(shift_rows(state)) == state
+    for _ in range(100):
+        col = list(os.urandom(4))
+        assert inv_mix_column(mix_column(col)) == col
+
+
+def test_decrypt_fips_c1():
+    key = bytes.fromhex("000102030405060708090a0b0c0d0e0f")
+    ciphertext = bytes.fromhex("69c4e0d86a7b0430d8cdb78070b4c55a")
+    assert decrypt_block(key, ciphertext).hex() == "00112233445566778899aabbccddeeff"
+
+
+def test_decrypt_undoes_encrypt():
+    for _ in range(200):
+        key = os.urandom(16)
+        block = os.urandom(16)
+        assert decrypt_block(key, encrypt_block(key, block)) == block
