@@ -2,7 +2,7 @@ import os
 
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
-from aes.core import SBOX, INV_SBOX, expand_key, shift_rows, mix_column, encrypt_block
+from aes.core import INV_SBOX, SBOX, encrypt_block, expand_key, mix_column, shift_rows
 
 
 def test_sbox_known_values():
@@ -20,6 +20,7 @@ def test_inverse_undoes_sbox():
     for x in range(256):
         assert INV_SBOX[SBOX[x]] == x
 
+
 def test_key_expansion_fips_a1():
     key = bytes.fromhex("2b7e151628aed2a6abf7158809cf4f3c")
     round_keys = expand_key(key)
@@ -30,7 +31,24 @@ def test_key_expansion_fips_a1():
 
 
 def test_shift_rows_moves_the_right_bytes():
-    assert shift_rows(list(range(16))) == [0, 5, 10, 15, 4, 9, 14, 3, 8, 13, 2, 7, 12, 1, 6, 11]
+    assert shift_rows(list(range(16))) == [
+        0,
+        5,
+        10,
+        15,
+        4,
+        9,
+        14,
+        3,
+        8,
+        13,
+        2,
+        7,
+        12,
+        1,
+        6,
+        11,
+    ]
 
 
 def test_mix_column_example():

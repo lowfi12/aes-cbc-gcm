@@ -2,25 +2,30 @@ from functools import lru_cache
 
 from aes.gf import gmul, xtime
 
+
 def inverse(a):
-    if a==0:
+    if a == 0:
         return 0
-    for b in range(1,256):
-        if gmul(a,b)==1:
+    for b in range(1, 256):
+        if gmul(a, b) == 1:
             return b
 
-def rot18(x,n):
-    return ((x << n) | (x >> (8-n))) & 0xFF
 
-def affine (b):
-    return b ^ rot18(b,1) ^ rot18(b,2) ^ rot18(b,3) ^ rot18(b,4) ^ 0x63
+def rotl8(x, n):
+    return ((x << n) | (x >> (8 - n))) & 0xFF
+
+
+def affine(b):
+    return b ^ rotl8(b, 1) ^ rotl8(b, 2) ^ rotl8(b, 3) ^ rotl8(b, 4) ^ 0x63
+
 
 SBOX = [affine(inverse(x)) for x in range(256)]
-INV_SBOX=[SBOX.index(y) for y in range(256)]
+INV_SBOX = [SBOX.index(y) for y in range(256)]
+
 
 @lru_cache(maxsize=32)
 def expand_key(key):
-    words = [list(key[i:i + 4]) for i in range(0, 16, 4)]
+    words = [list(key[i : i + 4]) for i in range(0, 16, 4)]
     rcon = 1
     for i in range(4, 44):
         temp = words[i - 1][:]
@@ -30,7 +35,9 @@ def expand_key(key):
             temp[0] ^= rcon
             rcon = xtime(rcon)
         words.append([a ^ b for a, b in zip(words[i - 4], temp)])
-    return tuple(bytes(b for w in words[r * 4:r * 4 + 4] for b in w) for r in range(11))
+    return tuple(
+        bytes(b for w in words[r * 4 : r * 4 + 4] for b in w) for r in range(11)
+    )
 
 
 def sub_bytes(s):
@@ -52,7 +59,7 @@ def mix_column(col):
 
 
 def mix_columns(s):
-    return [x for c in range(4) for x in mix_column(s[4 * c:4 * c + 4])]
+    return [x for c in range(4) for x in mix_column(s[4 * c : 4 * c + 4])]
 
 
 def add_round_key(s, round_key):
