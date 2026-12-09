@@ -1,0 +1,5 @@
+implementation,mode,bytes,mb_per_s
+ours,CBC,65536,0.1832
+ours,GCM,65536,0.1521
+library,CBC,10485760,647.2186
+library,GCM,10485760,5476.3403
