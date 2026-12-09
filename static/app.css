@@ -1,0 +1,443 @@
+body {
+  margin: 0;
+  background: #008080;
+  min-height: 100vh;
+}
+
+.desktop {
+  padding: 24px;
+}
+
+.main {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.title-bar-text {
+  flex: 1;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+}
+
+menu[role="tablist"] {
+  margin-top: 0;
+}
+
+.tab-panel > .window-body {
+  margin: 6px;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 4px 6px;
+  align-items: center;
+}
+
+.form input[type="text"] {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.form button {
+  min-width: 70px;
+}
+
+.pair {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hex {
+  font-family: "Courier New", monospace;
+}
+
+.form input.small {
+  width: 40px;
+}
+
+.form label {
+  white-space: nowrap;
+}
+
+.xor {
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+fieldset {
+  margin-top: 6px;
+  padding: 4px 8px 6px;
+}
+
+.bytes {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+}
+
+.byte {
+  display: inline-block;
+  width: 17px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #c0c0c0;
+  line-height: 14px;
+}
+
+.byte.pad {
+  background: #ffffe1;
+  border-color: #c8b400;
+}
+
+.byte.changed {
+  background: #000080;
+  color: #fff;
+  border-color: #000080;
+}
+
+.byte.bad {
+  background: #c00000;
+  color: #fff;
+  border-color: #800000;
+}
+
+.byte.hl {
+  background: #ffff80;
+  border-color: #000;
+}
+
+.byte.current {
+  border-color: #000080;
+  box-shadow: 0 0 0 1px #000080;
+}
+
+.byte.used {
+  color: #808080;
+}
+
+.byte.good {
+  background: #008000;
+  color: #fff;
+  border-color: #004000;
+}
+
+.byte.empty {
+  background: #dfdfdf;
+  color: #808080;
+}
+
+.byte.new {
+  animation: flash 0.4s ease-out;
+}
+
+@keyframes flash {
+  from { background: #ffff00; color: #000; }
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  align-items: center;
+  gap: 6px;
+  margin: 1px 0;
+}
+
+.row .label {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.text {
+  font-family: "Courier New", monospace;
+}
+
+.blocks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.card {
+  background: #fff;
+  box-shadow: inset -1px -1px #fff, inset 1px 1px #808080, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a;
+  padding: 4px 6px;
+}
+
+.card .bytes {
+  flex-wrap: nowrap;
+}
+
+.card .row {
+  grid-template-columns: 34px 1fr;
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2px;
+}
+
+.card-head button {
+  min-width: 0;
+  min-height: 0;
+  padding: 0 6px;
+  font-size: 10px;
+}
+
+.op {
+  color: #000080;
+  font-weight: bold;
+}
+
+.grids {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 26px);
+  grid-auto-rows: 22px;
+  gap: 1px;
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+}
+
+.grid .byte {
+  width: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.grid-label {
+  text-align: center;
+  margin-bottom: 2px;
+}
+
+#aes-key-box {
+  margin-left: 16px;
+}
+
+.arrow {
+  font-size: 18px;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.stepper button {
+  min-width: 40px;
+}
+
+.stepper span {
+  margin-left: 8px;
+}
+
+.progress-indicator {
+  margin-top: 6px;
+  height: 18px;
+}
+
+.final {
+  margin: 6px 0 0;
+}
+
+.ok {
+  color: #008000;
+  font-weight: bold;
+}
+
+.fail {
+  color: #c00000;
+  font-weight: bold;
+}
+
+.versus {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.big-text {
+  font-family: "Courier New", monospace;
+  font-size: 13px;
+  background: #fff;
+  padding: 3px 6px;
+  box-shadow: inset -1px -1px #fff, inset 1px 1px #808080, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a;
+  word-break: break-all;
+  margin: 2px 0 4px;
+}
+
+.big-text mark {
+  background: #000080;
+  color: #fff;
+}
+
+.inline-error {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.icon-error {
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  border-radius: 50%;
+  background: #ff0000;
+  color: #fff;
+  font-size: 20px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 1px 1px 0 #800000;
+}
+
+.oracle-stats {
+  display: flex;
+  gap: 16px;
+  margin: 6px 0 4px;
+}
+
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.dialog {
+  width: 320px;
+}
+
+.dialog-content {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 6px 4px 12px;
+}
+
+.dialog-buttons {
+  display: flex;
+  justify-content: center;
+}
+
+body.app {
+  background: #c0c0c0;
+  overflow: hidden;
+}
+
+body.app .desktop {
+  padding: 0;
+}
+
+body.app .main {
+  max-width: none;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+body.app .main > .window-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+body.app .tab-panel {
+  flex: 1;
+  overflow-y: auto;
+}
+
+body.app .title-bar {
+  user-select: none;
+}
+
+.aes-box {
+  position: relative;
+  width: 120px;
+  height: 22px;
+  margin: 3px 0;
+  background: #c0c0c0;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.aes-box span {
+  position: relative;
+  z-index: 1;
+  font-weight: bold;
+}
+
+.aes-box.active span {
+  color: #fff;
+}
+
+.aes-fill {
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  bottom: 2px;
+  width: 0;
+  background: #000080;
+}
+
+.aes-box.active .aes-fill {
+  transition: width 0.6s linear;
+}
+
+.icon-info {
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #000080;
+  box-sizing: border-box;
+  color: #000080;
+  font-family: "Times New Roman", serif;
+  font-size: 17px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mini-error {
+  margin-top: 6px;
+  width: fit-content;
+}
+
+.new-window {
+  animation: pop 0.2s ease-out;
+}
+
+@keyframes pop {
+  from { transform: scale(0.6); opacity: 0; }
+}

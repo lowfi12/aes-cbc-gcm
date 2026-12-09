@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Kripto.exe</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='98.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+  <div class="desktop">
+    <div class="window main">
+      <div class="title-bar">
+        <div class="title-bar-text">Kripto.exe</div>
+        <div class="title-bar-controls">
+          <button aria-label="Minimize" data-window="minimize"></button>
+          <button aria-label="Maximize" data-window="maximize"></button>
+          <button aria-label="Close" data-window="close"></button>
+        </div>
+      </div>
+      <div class="window-body">
+        <menu role="tablist">
+          <li role="tab" aria-selected="true"><a href="#" data-tab="aes">AES</a></li>
+          <li role="tab"><a href="#" data-tab="cbc">CBC</a></li>
+          <li role="tab"><a href="#" data-tab="gcm">GCM</a></li>
+          <li role="tab"><a href="#" data-tab="tamper">Tamper</a></li>
+          <li role="tab"><a href="#" data-tab="nonce">Nonce reuse</a></li>
+          <li role="tab"><a href="#" data-tab="oracle">Padding oracle</a></li>
+        </menu>
+
+        <div class="window tab-panel" role="tabpanel" id="tab-aes">
+          <div class="window-body">
+            <div class="form">
+              <label for="aes-key">Key</label>
+              <input id="aes-key" type="text" class="hex" value="000102030405060708090a0b0c0d0e0f">
+              <button data-random="aes-key" data-size="16">Random</button>
+              <label for="aes-block">Block</label>
+              <input id="aes-block" type="text" maxlength="16" value="UBT Prishtine 26">              <button id="aes-run" class="default">Run</button>
+            </div>
+
+            <div id="aes-out" class="hidden">
+              <fieldset>
+                <legend id="aes-step-title"></legend>
+                <div class="grids">
+                  <div id="aes-before" class="grid"></div>
+                  <div class="arrow">&rarr;</div>
+                  <div id="aes-after" class="grid"></div>
+                  <div id="aes-key-box" class="hidden"><div class="grid-label">Round key</div><div id="aes-roundkey" class="grid"></div></div>
+                </div>
+              </fieldset>
+              <div class="stepper">
+                <button id="aes-first">|&lt;</button>
+                <button id="aes-prev">&lt;</button>
+                <button id="aes-play">Play</button>
+                <button id="aes-next">&gt;</button>
+                <button id="aes-last">&gt;|</button>
+                <span id="aes-counter"></span>
+              </div>
+              <div class="progress-indicator segmented"><span id="aes-progress" class="progress-indicator-bar"></span></div>
+              <p id="aes-final" class="final"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="window tab-panel hidden" role="tabpanel" id="tab-cbc">
+          <div class="window-body">
+            <div class="form">
+              <label for="cbc-key">Key</label>
+              <input id="cbc-key" type="text" class="hex" value="2b7e151628aed2a6abf7158809cf4f3c">
+              <button data-random="cbc-key" data-size="16">Random</button>
+              <label for="cbc-iv">IV</label>
+              <input id="cbc-iv" type="text" class="hex" value="000102030405060708090a0b0c0d0e0f">
+              <button data-random="cbc-iv" data-size="16">Random</button>
+              <label for="cbc-message">Message</label>
+              <input id="cbc-message" type="text" value="student=Erind;provimi=Kriptografi;salla=204;nota=10">              <button id="cbc-run" class="default">Encrypt</button>
+            </div>
+            <div id="cbc-out"></div>
+          </div>
+        </div>
+
+        <div class="window tab-panel hidden" role="tabpanel" id="tab-gcm">
+          <div class="window-body">
+            <div class="form">
+              <label for="gcm-key">Key</label>
+              <input id="gcm-key" type="text" class="hex" value="feffe9928665731c6d6a8f9467308308">
+              <button data-random="gcm-key" data-size="16">Random</button>
+              <label for="gcm-iv">IV</label>
+              <input id="gcm-iv" type="text" class="hex" value="cafebabefacedbaddecaf888">
+              <button data-random="gcm-iv" data-size="12">Random</button>
+              <label for="gcm-aad">AAD</label>
+              <input id="gcm-aad" type="text" value="semestri: dimeror 2026">              <span></span>
+              <label for="gcm-message">Message</label>
+              <input id="gcm-message" type="text" value="student=Erind;provimi=Kriptografi;salla=204;nota=10">              <button id="gcm-run" class="default">Encrypt</button>
+            </div>
+            <div id="gcm-out"></div>
+          </div>
+        </div>
+
+        <div class="window tab-panel hidden" role="tabpanel" id="tab-tamper">
+          <div class="window-body">
+            <div class="form">
+              <label for="tamper-message">Message</label>
+              <input id="tamper-message" type="text" value="nota=5;student=Erind;lenda=Kriptografi">              <span></span>
+              <label for="tamper-position">Position</label>
+              <div class="pair">
+              <input id="tamper-position" type="number" min="0" value="5" class="small">                <label for="tamper-char">Change to</label>
+                <input id="tamper-char" type="text" maxlength="1" value="9" class="small">
+              </div>
+              <button id="tamper-run" class="default">Attack</button>
+            </div>
+            <div id="tamper-out"></div>
+          </div>
+        </div>
+
+        <div class="window tab-panel hidden" role="tabpanel" id="tab-nonce">
+          <div class="window-body">
+            <div class="form">
+              <label for="nonce-first">Known</label>
+              <input id="nonce-first" type="text" value="Pershendetje Erind, regjistrimi ne SMIS u konfirmua">              <span></span>
+              <label for="nonce-second">Secret</label>
+              <input id="nonce-second" type="text" value="Pershendetje Erind, kodi i qasjes ne SMIS: 4D1-AA6.">              <button id="nonce-run" class="default">Reuse IV</button>
+            </div>
+            <div id="nonce-out"></div>
+          </div>
+        </div>
+
+        <div class="window tab-panel hidden" role="tabpanel" id="tab-oracle">
+          <div class="window-body">
+            <div class="form">
+              <label for="oracle-secret">Secret</label>
+              <input id="oracle-secret" type="text" value="student=Erind;lenda=Kriptografi;nota=5;statusi=nuk kaluat">              <button id="oracle-run" class="default">Attack</button>
+            </div>
+            <div id="oracle-out"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="dialog" class="dialog-backdrop hidden">
+    <div class="window dialog">
+      <div class="title-bar">
+        <div class="title-bar-text" id="dialog-title">Error</div>
+        <div class="title-bar-controls"><button aria-label="Close" data-close-dialog></button></div>
+      </div>
+      <div class="window-body">
+        <div class="dialog-content"><div class="icon-error">&times;</div><p id="dialog-text"></p></div>
+        <div class="dialog-buttons"><button data-close-dialog class="default">OK</button></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
